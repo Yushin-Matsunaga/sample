@@ -3,87 +3,230 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Website</title>
+    <title>Yuma Matsunaga - Portfolio</title>
     <style>
-        /* 全体のスタイル設定 */
+        /* 全体のベーススタイル */
+        :root {
+            --primary-color: #00d2ff;
+            --secondary-color: #3a7bd5;
+            --text-main: #ffffff;
+            --text-muted: #b0c4de;
+            --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+
         body {
-            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
-            line-height: 1.6;
+            font-family: 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f9f9f9;
-            color: #333;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            line-height: 1.8;
+            min-height: 100vh;
         }
 
-        /* ヘッダーの装飾 */
-        header {
-            background-color: #2c3e50;
-            color: #ffffff;
-            padding: 3rem 0;
-            text-align: center;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 2rem;
+        /* アニメーション */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* メインコンテンツの領域 */
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        /* レイアウト枠 */
         .container {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 0 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
         }
 
-        /* 各セクションの装飾 */
-        .section {
-            background: #ffffff;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        /* ヘッダー（自己紹介トップ） */
+        header {
+            text-align: center;
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
         }
-        .section h2 {
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 0.5rem;
+
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            letter-spacing: 2px;
+            background: -webkit-linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p.subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* セクション共通 */
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+        }
+
+        p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* 経歴リスト */
+        .history-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .history-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 20px;
+            border-left: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .history-list li::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            background: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .history-list h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+        }
+
+        .history-list span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* 興味・関心のカードレイアウト（グラスモーフィズム） */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .card h3 {
             margin-top: 0;
-        } 
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
 
-        /* フッターの装飾 */
+        /* フッター */
         footer {
             text-align: center;
-            padding: 1rem 0;
-            background-color: #2c3e50;
-            color: #ffffff;
+            padding: 30px 0;
             font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>My Website</h1>
-        <p>GitHub Pagesで公開しているポートフォリオ</p>
-    </header>
+    <div class="container fade-in">
+        
+        <!-- ヘッダー / 自己紹介 -->
+        <header>
+            <h1>松永 侑真 / Yuma Matsunaga</h1>
+            <p class="subtitle">Undergraduate Student / Physics / Creator</p>
+        </header>
 
-    <div class="container">
-        <div class="section">
+        <!-- About Me セクション -->
+        <section id="about">
             <h2>About Me</h2>
-            <p>こんにちは！これはGitHub Pagesを利用して作成したWebサイトのテストページです。<br>
-            ここには簡単な自己紹介や、取り組んでいるプロジェクトの概要などを記載します。</p>
-        </div>
+            <p>
+                九州大学 理学部 物理学科に所属しています。理論物理学の世界に魅了され、高度な数学と物理学の交差点を探求しています。<br>
+                学業の傍ら、塾講師や家庭教師として理数科目の指導にも従事しており、「教えること」を通じた学びの還元も大切にしています。
+            </p>
+        </section>
 
-        <div class="section">
-            <h2>Projects</h2>
-            <ul>
-                <li><strong>プロジェクトA：</strong> 現在開発中のアプリケーションです。</li>
-                <li><strong>プロジェクトB：</strong> 過去に作成したレポートのアーカイブです。</li>
+        <!-- 経歴 セクション -->
+        <section id="history">
+            <h2>Education & Experience</h2>
+            <ul class="history-list">
+                <li>
+                    <h3>九州大学 理学部 物理学科</h3>
+                    <span>2025年 - 現在（2年次）</span>
+                    <p>量子力学、統計力学、微分幾何学など、理論物理学および高度な数学を専攻。</p>
+                </li>
+                <li>
+                    <h3>教育指導（塾講師・家庭教師）</h3>
+                    <span>2023年 - 現在</span>
+                    <p>中高生に向けた数学・理科の指導や、模試の採点業務を担当。</p>
+                </li>
             </ul>
-        </div>
-    </div>
+        </section>
 
-    <footer>
-        <p>&copy; 2026 My Website. All rights reserved.</p>
-    </footer>
+        <!-- 興味・関心 セクション -->
+        <section id="interests">
+            <h2>Interests & Skills</h2>
+            <div class="interests-grid">
+                
+                <!-- カード1: 物理・数学 -->
+                <div class="card">
+                    <h3>🌌 Physics & Math</h3>
+                    <p>量子力学、場の量子論、多様体、クリフォード代数などの学習。基礎的な枠組みから自然の理を記述することに惹かれています。</p>
+                </div>
+
+                <!-- カード2: テクノロジー・組版 -->
+                <div class="card">
+                    <h3>💻 Tech & LaTeX</h3>
+                    <p>LaTeXとTikZを用いた美しい数式組版と図形描画。Pythonを活用した数値計算や独自の物理エンジン構築にも取り組んでいます。</p>
+                </div>
+
+                <!-- カード3: 音楽・楽器 -->
+                <div class="card">
+                    <h3>🎸 Music & Guitar</h3>
+                    <p>エレキギター（YAMAHA Pacifica）を練習中。YOASOBIのファンクラブ会員であり、トゲナシトゲアリなどのライブ参戦も楽しんでいます。</p>
+                </div>
+
+                <!-- カード4: カルチャー・分析 -->
+                <div class="card">
+                    <h3>🎬 Culture & Gaming</h3>
+                    <p>FateシリーズやPSYCHO-PASS等のアニメ作品の構造的・哲学的考察。RPGやノベルゲーム、時にはチェス盤上の戦術分析なども好みます。</p>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Yuma Matsunaga. All Rights Reserved.</p>
+        </footer>
+
+    </div>
 
 </body>
 </html>
