@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yuma Matsunaga - Portfolio & Research</title>
+    <title>Yushin Matsunaga - Portfolio & Research</title>
     
     <!-- KaTeXの読み込み（Web上で綺麗な数式を表示するため） -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
@@ -16,7 +16,7 @@
             --card-bg: #ffffff;
             --text-main: #2c3e50;
             --text-sub: #555555;
-            --accent-color: #1a5fb4; /* アカデミックなブルー */
+            --accent-color: #1a5fb4;
             --accent-light: #e6f0fa;
             --border-color: #e1e4e8;
         }
@@ -30,7 +30,6 @@
             line-height: 1.8;
         }
 
-        /* ヘッダーセクション */
         header {
             background-color: #ffffff;
             border-bottom: 1px solid var(--border-color);
@@ -51,7 +50,6 @@
             margin: 0;
         }
 
-        /* ナビゲーションメニュー */
         nav {
             background-color: #ffffff;
             border-bottom: 1px solid var(--border-color);
@@ -76,7 +74,6 @@
             color: var(--accent-color);
         }
 
-        /* メインレイアウト */
         .container {
             max-width: 900px;
             margin: 40px auto;
@@ -106,7 +103,6 @@
             color: var(--text-sub);
         }
 
-        /* 興味分野のグリッド */
         .grid-2 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -126,17 +122,16 @@
             color: var(--text-main);
         }
 
-        /* 数式ブロックの調整 */
         .math-box {
             background: var(--accent-light);
             padding: 15px;
             border-radius: 6px;
             text-align: center;
             margin: 15px 0;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
+            color: var(--text-main);
         }
 
-        /* フッター */
         footer {
             text-align: center;
             padding: 40px 0;
@@ -156,7 +151,7 @@
 <body>
 
     <header>
-        <h1>松永 侑真 / Yushin Matsunaga</h1>
+        <h1>Yushin Matsunaga</h1>
         <p>Undergraduate Physics Student / Kyushu University</p>
     </header>
 
@@ -174,10 +169,9 @@
             <h2>About Me</h2>
             <p>
                 九州大学 理学部 物理学科の2年次生です。理論物理学およびそれに付随する数理構造に関心を持ち、日々学習と探求を進めています。
-                また、個別指導や塾講師の経験を通じて、理数科目の本質をわかりやすく伝えることにも取り組んでいます。
             </p>
             <div class="math-box">
-                自然は数学の言葉で書かれている —— <i>Galileo Galilei</i>
+                $$i\hbar \frac{\partial}{\partial t}|\psi(t)\rangle = \hat{H}|\psi(t)\rangle$$
             </div>
         </section>
 
@@ -196,15 +190,12 @@
             </div>
         </section>
 
-      <!-- Works -->
+        <!-- Works -->
         <section id="works">
             <h2>Works & Documentations</h2>
             <p>
                 学業や研究におけるレポート・発表資料の作成には <strong style="color:var(--text-main);">LaTeX</strong> を用いており、視認性と美しさを両立させたドキュメントデザインを心がけています。
             </p>
-            <div class="info-box">
-                シュレーディンガー方程式などの基礎方程式や、各種物理レポートの成果物
-            </div>
             <p>
                 今後、作成した解説PDFやレポートの成果物などを順次公開していく予定です。
             </p>
@@ -214,7 +205,7 @@
         <section id="contact">
             <h2>Contact & Links</h2>
             <p>
-                GitHubや各種リンク、お問い合わせ先は以下の通りです。
+                GitHubや各種リンクは以下の通りです。
             </p>
             <ul>
                 <li>GitHub: <a href="https://github.com/Yushin-Matsunaga" target="_blank" style="color:var(--accent-color);">Yushin-Matsunaga</a></li>
@@ -224,7 +215,7 @@
     </div>
 
     <footer>
-        <p>&copy; 2026 Yuma Matsunaga. All Rights Reserved.</p>
+        <p>&copy; 2026 Yushin Matsunaga. All Rights Reserved.</p>
     </footer>
 
 </body>
